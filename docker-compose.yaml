@@ -4,6 +4,6 @@ services:
   beensjobbot:
     build: .
     container_name: beensjobbot
-    restart: on-failure
+    restart: unless-stopped
     env_file:
       - .env
