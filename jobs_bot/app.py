@@ -105,9 +105,13 @@ async def _run_scraper(scraper, session: aiohttp.ClientSession) -> None:
     allowed = discord.AllowedMentions(roles=True, users=False, everyone=False)
 
     total = len(batch)
-    for i, job in enumerate(batch, start=1):
-        embed = build_job_embed(job, idx=i, total=total, source_label=scraper.display_name)
-        await channel.send(embed=embed, allowed_mentions=allowed)
+    embeds = [
+        build_job_embed(job, idx=i, total=total, source_label=scraper.display_name)
+        for i, job in enumerate(batch, start=1)
+    ]
+    # Discord allows up to 10 embeds per message.
+    for i in range(0, len(embeds), 10):
+        await channel.send(embeds=embeds[i : i + 10], allowed_mentions=allowed)
         await asyncio.sleep(1)
 
     ping_roles = [role_mention(ROLE_ID_LOVES)]
