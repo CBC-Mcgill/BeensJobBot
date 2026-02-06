@@ -16,5 +16,5 @@ jobs:
     - name: Test build and run 
       run: |
         touch .env
-        docker-compose build
+        docker compose up --build
         rm -f .env
