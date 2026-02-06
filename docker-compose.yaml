@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  beensjobbot:
+    build: .
+    container_name: beensjobbot
+    restart: on-failure
+    env_file:
+      - .env
