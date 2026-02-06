@@ -1,0 +1,20 @@
+name: Build check
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Test build and run 
+      run: |
+        touch .env
+        docker-compose build
+        rm -f .env
