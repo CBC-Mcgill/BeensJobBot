@@ -7,3 +7,5 @@ services:
     restart: unless-stopped
     env_file:
       - .env
+    volumes:
+      - ./jobs_seen.db:/app/jobs_seen.db
